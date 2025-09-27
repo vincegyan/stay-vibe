@@ -73,4 +73,73 @@ export const properties: Property[] = [
     price: 220,
     imageUrl: property6,
   },
+  {
+    id: "7",
+    title: "Modern Tokyo Apartment",
+    location: "Shibuya, Tokyo",
+    rating: 4.8,
+    reviewCount: 156,
+    price: 180,
+    imageUrl: property1,
+  },
+  {
+    id: "8",
+    title: "Traditional Ryokan Suite", 
+    location: "Kyoto, Tokyo",
+    rating: 4.9,
+    reviewCount: 89,
+    price: 320,
+    imageUrl: property2,
+    isNew: true,
+  },
+  {
+    id: "9",
+    title: "Luxury Condo in Makati",
+    location: "Makati, Manila",
+    rating: 4.7,
+    reviewCount: 134,
+    price: 95,
+    imageUrl: property3,
+  },
+  {
+    id: "10",
+    title: "Beachfront Villa",
+    location: "Boracay, Manila", 
+    rating: 4.8,
+    reviewCount: 67,
+    price: 250,
+    imageUrl: property4,
+  },
+  {
+    id: "11",
+    title: "Manhattan Penthouse",
+    location: "Manhattan, New York",
+    rating: 4.9,
+    reviewCount: 203,
+    price: 850,
+    imageUrl: property5,
+    isNew: true,
+  },
+  {
+    id: "12",
+    title: "Brooklyn Brownstone",
+    location: "Park Slope, New York",
+    rating: 4.6,
+    reviewCount: 145,
+    price: 290,
+    imageUrl: property6,
+  },
 ];
+
+export const groupPropertiesByCity = () => {
+  const grouped = properties.reduce((acc, property) => {
+    const city = property.location.split(", ").pop() || "";
+    if (!acc[city]) {
+      acc[city] = [];
+    }
+    acc[city].push(property);
+    return acc;
+  }, {} as Record<string, Property[]>);
+  
+  return grouped;
+};
