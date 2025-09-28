@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import PropertyCard from "@/components/PropertyCard";
+import PropertyMap from "@/components/PropertyMap";
 import Footer from "@/components/Footer";
 import { groupPropertiesByCity } from "@/data/properties";
 import { Button } from "@/components/ui/button";
@@ -53,20 +54,30 @@ const CityProperties = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {cityProperties.map((property) => (
-            <PropertyCard
-              key={property.id}
-              id={property.id}
-              title={property.title}
-              location={property.location}
-              rating={property.rating}
-              reviewCount={property.reviewCount}
-              price={property.price}
-              imageUrl={property.imageUrl}
-              isNew={property.isNew}
-            />
-          ))}
+        <div className="flex gap-8 min-h-[600px]">
+          {/* Properties List */}
+          <div className="flex-1">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {cityProperties.map((property) => (
+                <PropertyCard
+                  key={property.id}
+                  id={property.id}
+                  title={property.title}
+                  location={property.location}
+                  rating={property.rating}
+                  reviewCount={property.reviewCount}
+                  price={property.price}
+                  imageUrl={property.imageUrl}
+                  isNew={property.isNew}
+                />
+              ))}
+            </div>
+          </div>
+          
+          {/* Map */}
+          <div className="flex-1">
+            <PropertyMap properties={cityProperties} city={city} />
+          </div>
         </div>
       </main>
       

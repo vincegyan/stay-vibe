@@ -14,6 +14,7 @@ export interface Property {
   price: number;
   imageUrl: string;
   isNew?: boolean;
+  coordinates: [number, number]; // [longitude, latitude]
 }
 
 export const properties: Property[] = [
@@ -26,6 +27,7 @@ export const properties: Property[] = [
     price: 285,
     imageUrl: property1,
     isNew: true,
+    coordinates: [-106.8175, 39.1911],
   },
   {
     id: "2", 
@@ -35,6 +37,7 @@ export const properties: Property[] = [
     reviewCount: 89,
     price: 650,
     imageUrl: property2,
+    coordinates: [-118.7798, 34.0259],
   },
   {
     id: "3",
@@ -44,6 +47,7 @@ export const properties: Property[] = [
     reviewCount: 203,
     price: 95,
     imageUrl: property3,
+    coordinates: [14.4378, 50.0755],
   },
   {
     id: "4",
@@ -54,6 +58,7 @@ export const properties: Property[] = [
     price: 320,
     imageUrl: property4,
     isNew: true,
+    coordinates: [-116.0124, 34.1347],
   },
   {
     id: "5",
@@ -63,6 +68,7 @@ export const properties: Property[] = [
     reviewCount: 94,
     price: 180,
     imageUrl: property5,
+    coordinates: [-124.0207, 47.7511],
   },
   {
     id: "6",
@@ -72,6 +78,7 @@ export const properties: Property[] = [
     reviewCount: 78,
     price: 220,
     imageUrl: property6,
+    coordinates: [-73.9442, 40.6782],
   },
   {
     id: "7",
@@ -81,6 +88,7 @@ export const properties: Property[] = [
     reviewCount: 156,
     price: 180,
     imageUrl: property1,
+    coordinates: [139.7016, 35.6598],
   },
   {
     id: "8",
@@ -91,6 +99,7 @@ export const properties: Property[] = [
     price: 320,
     imageUrl: property2,
     isNew: true,
+    coordinates: [135.7681, 35.0116],
   },
   {
     id: "9",
@@ -100,6 +109,7 @@ export const properties: Property[] = [
     reviewCount: 134,
     price: 95,
     imageUrl: property3,
+    coordinates: [121.0244, 14.5547],
   },
   {
     id: "10",
@@ -109,6 +119,7 @@ export const properties: Property[] = [
     reviewCount: 67,
     price: 250,
     imageUrl: property4,
+    coordinates: [121.9246, 11.9674],
   },
   {
     id: "11",
@@ -119,6 +130,7 @@ export const properties: Property[] = [
     price: 850,
     imageUrl: property5,
     isNew: true,
+    coordinates: [-73.9712, 40.7831],
   },
   {
     id: "12",
@@ -128,6 +140,7 @@ export const properties: Property[] = [
     reviewCount: 145,
     price: 290,
     imageUrl: property6,
+    coordinates: [-73.9903, 40.6736],
   },
 ];
 
