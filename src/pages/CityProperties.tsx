@@ -59,7 +59,7 @@ const CityProperties = () => {
         
         <div className="flex gap-6 h-[calc(100vh-200px)]">
           {/* Properties List */}
-          <div className="w-1/2 overflow-y-auto pr-4">
+          <div className="w-1/2 overflow-y-auto pr-4 scrollbar-hide">
             <div className="space-y-4">
               {cityProperties.map((property) => (
                 <PropertyCard
