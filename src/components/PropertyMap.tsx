@@ -41,7 +41,7 @@ const PropertyMap: React.FC<PropertyMapProps> = ({ properties, city }) => {
         const markerEl = document.createElement('div');
         markerEl.className = 'property-marker';
         markerEl.innerHTML = `
-          <div class="bg-white border-2 border-primary rounded-full px-3 py-2 shadow-lg font-semibold text-sm hover:scale-110 transition-transform cursor-pointer">
+          <div class="bg-white border border-gray-300 rounded-lg px-2 py-1 shadow-md font-semibold text-sm hover:scale-105 transition-transform cursor-pointer">
             $${property.price}
           </div>
         `;
@@ -118,12 +118,6 @@ const PropertyMap: React.FC<PropertyMapProps> = ({ properties, city }) => {
   return (
     <div className="flex-1 relative">
       <div ref={mapContainer} className="absolute inset-0 rounded-lg overflow-hidden" />
-      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-sm">
-        <p className="text-sm font-medium">
-          {properties.length} {properties.length === 1 ? 'property' : 'properties'} in {city}
-        </p>
-        <p className="text-xs text-muted-foreground">Prices include all fees</p>
-      </div>
     </div>
   );
 };

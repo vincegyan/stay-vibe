@@ -39,25 +39,28 @@ const CityProperties = () => {
       <Header />
       
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mb-8">
+        <div className="mb-6">
           <Link to="/">
             <Button variant="outline" className="mb-4">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
           </Link>
-          <h1 className="text-3xl font-semibold text-foreground mb-2">
-            Places to stay in {city}
-          </h1>
-          <p className="text-muted-foreground">
-            {cityProperties.length} {cityProperties.length === 1 ? 'property' : 'properties'} available
-          </p>
+          <div className="flex items-center justify-between mb-4">
+            <h1 className="text-2xl font-semibold text-foreground">
+              Over {cityProperties.length} homes in {city}
+            </h1>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="w-3 h-3 bg-pink-500 rounded-full"></div>
+              Prices include all fees
+            </div>
+          </div>
         </div>
         
-        <div className="flex gap-8 min-h-[600px]">
+        <div className="flex gap-6 h-[calc(100vh-200px)]">
           {/* Properties List */}
-          <div className="flex-1">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="w-1/2 overflow-y-auto pr-4">
+            <div className="space-y-4">
               {cityProperties.map((property) => (
                 <PropertyCard
                   key={property.id}
@@ -75,7 +78,7 @@ const CityProperties = () => {
           </div>
           
           {/* Map */}
-          <div className="flex-1">
+          <div className="w-1/2 sticky top-0">
             <PropertyMap properties={cityProperties} city={city} />
           </div>
         </div>
