@@ -140,9 +140,9 @@ const CityProperties = () => {
         </div>
         
         <div className="flex gap-8 h-[calc(100vh-340px)]">
-          {/* Properties List */}
+          {/* Properties Grid - Two Columns */}
           <div className="w-1/2 overflow-y-auto pr-4 scrollbar-hide">
-            <div className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
               {filteredProperties.map((property, index) => (
                 <PropertyCard
                   key={property.id}
