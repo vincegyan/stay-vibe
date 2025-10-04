@@ -139,24 +139,25 @@ const CityProperties = () => {
           </Card>
         </div>
         
-        <div className="flex gap-8 h-[calc(100vh-340px)]">
+        <div className="flex gap-6 h-[calc(100vh-340px)]">
           {/* Properties Grid - Two Columns */}
           <div className="w-1/2 overflow-y-auto pr-4 scrollbar-hide">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-5">
               {filteredProperties.map((property, index) => (
-                <PropertyCard
-                  key={property.id}
-                  id={property.id}
-                  title={property.title}
-                  location={property.location}
-                  rating={property.rating}
-                  reviewCount={property.reviewCount}
-                  price={property.price}
-                  imageUrl={property.imageUrl}
-                  isNew={property.isNew}
-                  isPopular={index % 3 === 0}
-                  isVerified={property.rating >= 4.8}
-                />
+                <div key={property.id} className="h-full">
+                  <PropertyCard
+                    id={property.id}
+                    title={property.title}
+                    location={property.location}
+                    rating={property.rating}
+                    reviewCount={property.reviewCount}
+                    price={property.price}
+                    imageUrl={property.imageUrl}
+                    isNew={property.isNew}
+                    isPopular={index % 3 === 0}
+                    isVerified={property.rating >= 4.8}
+                  />
+                </div>
               ))}
             </div>
           </div>

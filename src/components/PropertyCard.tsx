@@ -33,20 +33,20 @@ const PropertyCard = ({
   const [isFavorite, setIsFavorite] = useState(false);
 
   return (
-    <Link to={`/property/${id}`} className="block">
-      <Card className="group cursor-pointer overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border/50">
-        <div className="relative overflow-hidden">
+    <Link to={`/property/${id}`} className="block h-full">
+      <Card className="group cursor-pointer overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-0 bg-white dark:bg-gray-900 h-full flex flex-col rounded-2xl">
+        <div className="relative overflow-hidden rounded-t-2xl aspect-[4/3]">
           <img 
             src={imageUrl} 
             alt={title}
-            className="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           
           {/* Favorite Button */}
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-4 right-4 bg-white/90 hover:bg-white text-foreground rounded-full h-9 w-9 shadow-md"
+            className="absolute top-3 right-3 bg-white/95 dark:bg-gray-800/95 hover:bg-white dark:hover:bg-gray-800 text-foreground rounded-full h-8 w-8 shadow-lg"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -59,19 +59,19 @@ const PropertyCard = ({
           </Button>
 
           {/* Badges */}
-          <div className="absolute top-4 left-4 flex flex-col gap-2">
+          <div className="absolute top-3 left-3 flex gap-2">
             {isNew && (
-              <Badge className="bg-primary text-primary-foreground shadow-md">
+              <Badge className="bg-primary text-white shadow-md px-2.5 py-0.5 text-xs font-semibold rounded-full">
                 New
               </Badge>
             )}
             {isPopular && (
-              <Badge className="bg-orange-500 text-white shadow-md">
+              <Badge className="bg-orange-500 text-white shadow-md px-2.5 py-0.5 text-xs font-semibold rounded-full">
                 Popular
               </Badge>
             )}
             {isVerified && (
-              <Badge className="bg-blue-600 text-white shadow-md flex items-center gap-1">
+              <Badge className="bg-green-500 text-white shadow-md px-2.5 py-0.5 text-xs font-semibold rounded-full flex items-center gap-1">
                 <Shield className="h-3 w-3" />
                 Verified
               </Badge>
@@ -79,26 +79,24 @@ const PropertyCard = ({
           </div>
         </div>
 
-        <div className="p-5">
-          <div className="flex items-start justify-between mb-2">
-            <h3 className="font-semibold text-foreground text-lg group-hover:text-primary transition-colors line-clamp-1">
-              {title}
-            </h3>
-          </div>
+        <div className="p-4 flex flex-col flex-1">
+          <h3 className="font-semibold text-foreground text-base mb-1.5 group-hover:text-primary transition-colors line-clamp-1">
+            {title}
+          </h3>
           
-          <p className="text-sm text-muted-foreground mb-3 line-clamp-1">{location}</p>
+          <p className="text-xs text-muted-foreground mb-3 line-clamp-1">{location}</p>
           
-          <div className="flex items-center justify-between pt-3 border-t border-border">
-            <div className="flex items-center gap-1">
-              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+          <div className="flex items-center justify-between pt-3 border-t border-border/50 mt-auto">
+            <div className="flex items-center gap-1.5">
+              <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
               <span className="text-sm font-semibold text-foreground">{rating}</span>
               {reviewCount > 0 && (
-                <span className="text-sm text-muted-foreground">({reviewCount} reviews)</span>
+                <span className="text-xs text-muted-foreground">({reviewCount})</span>
               )}
             </div>
             <div className="text-right">
-              <div className="text-xl font-bold text-foreground">${price}</div>
-              <div className="text-xs text-muted-foreground">per night</div>
+              <div className="text-lg font-bold text-foreground">${price}</div>
+              <div className="text-[10px] text-muted-foreground">per night</div>
             </div>
           </div>
         </div>
