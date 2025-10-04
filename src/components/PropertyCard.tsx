@@ -35,12 +35,14 @@ const PropertyCard = ({
   return (
     <Link to={`/property/${id}`} className="block h-full">
       <Card className="group cursor-pointer overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-0 bg-white dark:bg-gray-900 h-full flex flex-col rounded-2xl">
-        <div className="relative overflow-hidden rounded-t-2xl aspect-[4/3]">
-          <img 
-            src={imageUrl} 
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
+        <div className="relative overflow-hidden rounded-t-2xl">
+          <div className="aspect-[4/3] w-full">
+            <img 
+              src={imageUrl} 
+              alt={title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
           
           {/* Favorite Button */}
           <Button

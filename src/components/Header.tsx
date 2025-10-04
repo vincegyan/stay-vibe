@@ -8,7 +8,7 @@ import { useState } from "react";
 const Header = () => {
   const [checkInDate, setCheckInDate] = useState<Date>();
   const [checkOutDate, setCheckOutDate] = useState<Date>();
-  const [guests, setGuests] = useState({ adults: 1, children: 0 });
+  const [guests, setGuests] = useState({ adults: 1, children: 0, infants: 0, pets: 0 });
 
   const totalGuests = guests.adults + guests.children;
   const guestsText = totalGuests === 1 ? "1 guest" : `${totalGuests} guests`;
@@ -125,6 +125,58 @@ const Header = () => {
                       size="icon"
                       className="h-8 w-8 rounded-full"
                       onClick={() => setGuests(prev => ({ ...prev, children: prev.children + 1 }))}
+                    >
+                      <Plus className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Infants</div>
+                    <div className="text-sm text-muted-foreground">Under 2</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8 rounded-full"
+                      onClick={() => setGuests(prev => ({ ...prev, infants: Math.max(0, prev.infants - 1) }))}
+                      disabled={guests.infants <= 0}
+                    >
+                      <Minus className="h-3 w-3" />
+                    </Button>
+                    <span className="w-8 text-center">{guests.infants}</span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8 rounded-full"
+                      onClick={() => setGuests(prev => ({ ...prev, infants: prev.infants + 1 }))}
+                    >
+                      <Plus className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="font-medium">Pets</div>
+                    <div className="text-sm text-muted-foreground">Bringing a service animal?</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8 rounded-full"
+                      onClick={() => setGuests(prev => ({ ...prev, pets: Math.max(0, prev.pets - 1) }))}
+                      disabled={guests.pets <= 0}
+                    >
+                      <Minus className="h-3 w-3" />
+                    </Button>
+                    <span className="w-8 text-center">{guests.pets}</span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8 rounded-full"
+                      onClick={() => setGuests(prev => ({ ...prev, pets: prev.pets + 1 }))}
                     >
                       <Plus className="h-3 w-3" />
                     </Button>
